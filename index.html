@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رُست‌لند | فروشگاه تخصصی دان قهوه و تجهیزات دم‌آوری</title>
+  <meta name="description" content="خرید آنلاین قهوه تازه‌رُست، اسپرسو، قهوه دمی و تجهیزات دم‌آوری با ارسال سریع" />
+  <!-- Vazirmatn Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="صفحه اصلی رُست‌لند">
+        <span class="logo-icon">☕</span>
+        <span class="logo-text">رُست‌<strong>لند</strong></span>
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="منوی اصلی">
+        <a href="#hero" class="nav-link">خانه</a>
+        <a href="#products" class="nav-link">فروشگاه قهوه</a>
+        <a href="#brew-calc" class="nav-link">محاسبه‌گر دم‌آوری</a>
+        <a href="#features" class="nav-link">چرا رُست‌لند؟</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر حالت تاریک و روشن" title="تغییر تم">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="مشاهده سبد خرید">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-label">سبد خرید</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="باز کردن منو" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="pill-badge">رُست تازه روزانه • ارسال به سراسر کشور</span>
+          <h1 class="hero-title">
+            عطر قهوه <span class="text-accent">تازه‌رُست</span>، هر صبح در فنجان شما
+          </h1>
+          <p class="hero-desc">
+            دان‌های تخصصی ۱۰۰٪ عربیکا و ترکیب‌های اختصاصی اسپرسو از بهترین مزارع دنیا، با درجه آسیاب دلخواه شما و تجهیزات حرفه‌ای دم‌آوری.
+          </p>
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary">مشاهده و خرید قهوه</a>
+            <a href="#brew-calc" class="btn btn-outline">محاسبه‌گر نسبت آب و قهوه</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>+۲۵</strong>
+              <span>خاستگاه تخصصی</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>۲۴ ساعته</strong>
+              <span>رُست پس از ثبت سفارش</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>۴.۹/۵</strong>
+              <span>رضایت خریداران</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-image-card">
+            <img src="assets/images/hero-coffee.svg" alt="فنجان قهوه لاته تازه‌رُست رُست‌لند" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Strip -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">🔥</div>
+            <h3>رُست تازه و هفتگی</h3>
+            <p>دانه‌ها پس از ثبت سفارش شما رُست و بسته‌بندی می‌شوند تا حداکثر عطر و کرما حفظ شود.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">⚙️</div>
+            <h3>آسیاب دقیق و سفارشی</h3>
+            <p>انتخاب درجه آسیاب متناسب با اسپرسوساز خانگی، صنعتی، موکاپات، فرنچ‌پرس یا V60.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">🚚</div>
+            <h3>ارسال سریع و ایمن</h3>
+            <p>بسته‌بندی سوپاپ‌دار سه‌لایه و تحویل سریع در تهران و ارسال پیشتاز به سراسر ایران.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">🎯</div>
+            <h3>ضمانت اصالت دانه</h3>
+            <p>تضمین کیفیت و بازگشت وجه در صورت عدم رضایت از تازگی یا طعم قهوه.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Catalog Section -->
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-subtitle">فروشگاه آنلاین</span>
+            <h2 class="section-title">محصولات منتخب رُست‌لند</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="جستجوی نام قهوه یا ابزار..."
+                aria-label="جستجوی محصول"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs reveal" role="tablist" aria-label="دسته‌بندی محصولات">
+          <button class="filter-btn active" data-category="all" type="button">همه محصولات</button>
+          <button class="filter-btn" data-category="espresso" type="button">قهوه اسپرسو</button>
+          <button class="filter-btn" data-category="pour-over" type="button">قهوه دمی</button>
+          <button class="filter-btn" data-category="equipment" type="button">تجهیزات دم‌آوری</button>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state hidden" id="emptyState">
+          <p>محصولی با این مشخصات پیدا نشد.</p>
+          <button class="btn btn-outline" id="resetFiltersBtn" type="button">نمایش همه محصولات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Brew Calculator -->
+    <section class="calc-section" id="brew-calc">
+      <div class="container">
+        <div class="calc-wrapper reveal">
+          <div class="calc-info">
+            <span class="section-subtitle">دستیار هوشمند باریستا</span>
+            <h2 class="section-title">محاسبه‌گر نسبت طلایی دم‌آوری</h2>
+            <p>
+              تعداد فنجان و روش دم‌آوری مورد نظرتان را انتخاب کنید تا مقدار دقیق پودر قهوه و آب مورد نیاز را به شما بگوییم.
+            </p>
+            <div class="calc-form">
+              <div class="form-group">
+                <label for="brewMethod">روش دم‌آوری:</label>
+                <select id="brewMethod">
+                  <option value="v60">کمکس / V60 (نسبت ۱ به ۱۵)</option>
+                  <option value="french">فرنچ‌پرس (نسبت ۱ به ۱۲)</option>
+                  <option value="mokapot">موکاپات (نسبت ۱ به ۹)</option>
+                  <option value="espresso">اسپرسو دبل (نسبت ۱ به ۲)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cupCount">تعداد فنجان: <strong id="cupCountLabel">۲ فنجان</strong></label>
+                <input type="range" id="cupCount" min="1" max="8" value="2" />
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result-card">
+            <h3>فرمول پیشنهادی شما</h3>
+            <div class="result-metrics">
+              <div class="metric-box">
+                <span class="metric-label">مقدار قهوه</span>
+                <strong class="metric-value" id="coffeeGrams">24 گرم</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">مقدار آب</span>
+                <strong class="metric-value" id="waterMl">360 میلی‌لیتر</strong>
+              </div>
+            </div>
+            <p class="brew-tip" id="brewTip">
+              درجه آسیاب متوسط (مشابه نمک دریا) و دمای آب ۹۲ تا ۹۴ درجه سانتی‌گراد پیشنهاد می‌شود.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo footer-logo">
+          <span class="logo-icon">☕</span>
+          <span class="logo-text">رُست‌<strong>لند</strong></span>
+        </div>
+        <p class="footer-desc">
+          پروژه نمایشی طراحی رابط کاربری و توسعه فرانت‌اند با HTML5، CSS3 و JavaScript خالص.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">بازگشت به بالا ↑</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>طراحی و پیاده‌سازی توسط امیرحسین — نمونه کار پورتفولیو <strong>amivo.ir</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سبد خرید">
+    <div class="cart-header">
+      <h3>سبد خرید شما</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="بستن سبد خرید">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>جمع کل قابل پرداخت:</span>
+        <strong id="cartTotal">0 تومان</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn" type="button">ثبت سفارش نهایی</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

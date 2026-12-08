@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D98A4E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2C1E16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#EAE0D5"/>
+    </linearGradient>
+    <linearGradient id="coffeeSurface" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B2314"/>
+      <stop offset="50%" stop-color="#5C361E"/>
+      <stop offset="100%" stop-color="#2A170C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="300" cy="270" r="220" fill="url(#bgGlow)"/>
+  <!-- Floating Beans -->
+  <g fill="#4A2C18" opacity="0.85">
+    <ellipse cx="120" cy="140" rx="18" ry="11" transform="rotate(-30 120 140)"/>
+    <path d="M106 148 Q120 140 134 132" stroke="#D98A4E" stroke-width="2" fill="none"/>
+    <ellipse cx="485" cy="165" rx="16" ry="10" transform="rotate(25 485 165)"/>
+    <path d="M472 159 Q485 165 498 171" stroke="#D98A4E" stroke-width="2" fill="none"/>
+    <ellipse cx="145" cy="390" rx="15" ry="9" transform="rotate(40 145 390)"/>
+    <ellipse cx="470" cy="370" rx="19" ry="11" transform="rotate(-20 470 370)"/>
+  </g>
+  <!-- Steam -->
+  <path d="M250 145 Q235 110 255 80 T250 25" stroke="#D98A4E" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <path d="M300 135 Q318 95 295 65 T305 15" stroke="#C87D4B" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M350 145 Q335 110 355 80 T350 25" stroke="#D98A4E" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <!-- Saucer -->
+  <ellipse cx="300" cy="405" rx="175" ry="34" fill="#D8C9B8"/>
+  <ellipse cx="300" cy="398" rx="165" ry="28" fill="#F5EFE6"/>
+  <!-- Cup Handle -->
+  <path d="M412 245 C475 245, 475 335, 405 335" stroke="url(#cupGrad)" stroke-width="22" stroke-linecap="round" fill="none"/>
+  <!-- Cup Body -->
+  <path d="M180 215 L420 215 C420 335, 375 395, 300 395 C225 395, 180 335, 180 215 Z" fill="url(#cupGrad)"/>
+  <!-- Rim & Coffee -->
+  <ellipse cx="300" cy="215" rx="120" ry="26" fill="#FBF8F3"/>
+  <ellipse cx="300" cy="217" rx="110" ry="21" fill="url(#coffeeSurface)"/>
+  <!-- Latte Art Heart -->
+  <path d="M300 227 C282 213, 272 204, 286 200 C295 198, 300 206, 300 206 C300 206, 305 198, 314 200 C328 204, 318 213, 300 227 Z" fill="#F3E5D8" opacity="0.92"/>
+</svg>

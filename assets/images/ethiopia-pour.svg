@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#1F2421"/>
+  <circle cx="200" cy="160" r="115" fill="#52B788" opacity="0.16"/>
+  <!-- V60 Dripper -->
+  <polygon points="135,85 265,85 220,165 180,165" fill="#FAF6F0"/>
+  <path d="M255 95 C282 95, 282 135, 242 135" stroke="#FAF6F0" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <rect x="165" y="165" width="70" height="10" rx="5" fill="#D8C9B8"/>
+  <!-- Glass Server -->
+  <path d="M168 175 L232 175 L252 255 C254 264, 246 272, 236 272 L164 272 C154 272, 146 264, 148 255 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FAF6F0" stroke-width="2"/>
+  <path d="M156 220 L244 220 L251 255 C252 263, 245 270, 236 270 L164 270 C155 270, 148 263, 149 255 Z" fill="#7F4F24"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#261C16"/>
+  <circle cx="200" cy="160" r="115" fill="#C87D4B" opacity="0.16"/>
+  <!-- Plunger -->
+  <circle cx="200" cy="62" r="11" fill="#C87D4B"/>
+  <line x1="200" y1="73" x2="200" y2="195" stroke="#E5E8E8" stroke-width="4"/>
+  <!-- Lid -->
+  <rect x="152" y="92" width="96" height="14" rx="6" fill="#2C1E16" stroke="#C87D4B" stroke-width="2"/>
+  <!-- Glass Body -->
+  <rect x="158" y="106" width="84" height="148" rx="8" fill="#FFFFFF" fill-opacity="0.16" stroke="#FAF6F0" stroke-width="2.5"/>
+  <!-- Coffee Inside -->
+  <rect x="160" y="155" width="80" height="97" rx="6" fill="#583118"/>
+  <!-- Filter Mesh -->
+  <rect x="160" y="192" width="80" height="7" fill="#D5D8DC"/>
+  <!-- Handle -->
+  <path d="M244 120 L272 120 L272 225 L244 225" stroke="#2C1E16" stroke-width="10" stroke-linejoin="round" fill="none"/>
+</svg>

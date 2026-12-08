@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#25282A"/>
+  <circle cx="200" cy="160" r="115" fill="#C87D4B" opacity="0.16"/>
+  <!-- Lid & Knob -->
+  <ellipse cx="200" cy="70" rx="12" ry="8" fill="#18191A"/>
+  <polygon points="158,95 242,95 200,76" fill="#D5D8DC"/>
+  <!-- Upper Chamber -->
+  <polygon points="158,95 242,95 228,172 172,172" fill="#E5E8E8"/>
+  <line x1="185" y1="95" x2="190" y2="172" stroke="#BDC3C7" stroke-width="2"/>
+  <line x1="215" y1="95" x2="210" y2="172" stroke="#BDC3C7" stroke-width="2"/>
+  <!-- Handle -->
+  <path d="M240 105 C280 105, 285 160, 265 195" stroke="#18191A" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- Middle Ring -->
+  <rect x="170" y="172" width="60" height="12" rx="3" fill="#7F8C8D"/>
+  <!-- Boiler -->
+  <polygon points="172,184 228,184 246,262 154,262" fill="#D5D8DC"/>
+</svg>
