@@ -4,12 +4,10 @@ A modern, fully responsive single-page storefront for a specialty coffee roaster
 
 **Live demo:** https://amirhoseinba90.github.io/roastland-coffee-store/
 
-![Roastland homepage screenshot](docs/screenshot.webp)
-
 
 ## Preview
 
-![Roastland Coffee Store](assets/images/hero.webp)
+![Roastland Coffee Store](docs/screenshot.webp)
 
 ## Features
 
