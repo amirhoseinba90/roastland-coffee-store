@@ -8,7 +8,7 @@ const PRODUCTS = [
     weight: "۲۵۰ گرم",
     price: 345000,
     rating: "۴.۹",
-    image: "assets/images/espresso-blend.svg",
+    image: "assets/images/blend-espresso.webp",
     description: "ترکیب ۷۰٪ عربیکا و ۳۰٪ روبوستا با کرمای غلیظ و نت‌های شکلات تلخ و فندق."
   },
   {
@@ -20,7 +20,7 @@ const PRODUCTS = [
     weight: "۲۵۰ گرم",
     price: 420000,
     rating: "۴.۸",
-    image: "assets/images/ethiopia-pour.svg",
+    image: "assets/images/ethiopia-v60.webp",
     description: "مناسب V60 و کمکس با طعم‌یادهای گلی، مرکبات و شیرینی طبیعی میوه‌ای."
   },
   {
@@ -32,7 +32,7 @@ const PRODUCTS = [
     weight: "۲۵۰ گرم",
     price: 390000,
     rating: "۴.۹",
-    image: "assets/images/colombia-supremo.svg",
+    image: "assets/images/colombia-supremo.webp",
     description: "بادی متعادل و اسیدیته دلنشین با رایحه کارامل و سیب قرمز."
   },
   {
@@ -44,7 +44,7 @@ const PRODUCTS = [
     weight: "۳ فنجان",
     price: 680000,
     rating: "۴.۷",
-    image: "assets/images/mokapot.svg",
+    image: "assets/images/mokapot-classic.webp",
     description: "دم‌آوری آسان اسپرسوی غلیظ در خانه با دسته نسوز ارگونومیک و سوپاپ ایمنی."
   },
   {
@@ -56,7 +56,7 @@ const PRODUCTS = [
     weight: "۶۰۰ میلی‌لیتر",
     price: 540000,
     rating: "۴.۸",
-    image: "assets/images/frenchpress.svg",
+    image: "assets/images/frenchpress-glass.webp",
     description: "فیلتر استیل دو لایه برای عصاره‌گیری تمیز قهوه دمی و فوم‌گیری شیر."
   },
   {
@@ -68,7 +68,7 @@ const PRODUCTS = [
     weight: "۲۵۰ گرم",
     price: 365000,
     rating: "۴.۸",
-    image: "assets/images/brazil-dark.svg",
+    image: "assets/images/brazil-dark.webp",
     description: "تلخی ملایم، اسیدیته بسیار کم و رایحه کاکائو؛ ایده‌آل برای موکاپات و فرنچ‌پرس."
   }
 ];

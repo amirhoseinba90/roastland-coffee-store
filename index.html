@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Sticky Header -->
   <header class="header" id="header">
     <div class="container header-inner">
@@ -82,12 +84,34 @@
         </div>
 
         <div class="hero-visual reveal">
-          <div class="hero-image-card">
-            <img src="assets/images/hero-coffee.svg" alt="فنجان قهوه لاته تازه‌رُست رُست‌لند" />
+          <div class="hero-image-card" data-tilt>
+            <span class="hero-glow" aria-hidden="true"></span>
+            <img src="assets/images/hero-latte.webp" alt="فنجان قهوه لاته تازه‌رُست رُست‌لند" />
+            <span class="float-bean bean-1" aria-hidden="true"></span>
+            <span class="float-bean bean-2" aria-hidden="true"></span>
+            <span class="float-bean bean-3" aria-hidden="true"></span>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Scrolling Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item">رُست تازه پس از ثبت سفارش</span>
+        <span class="ticker-item">۱۰۰٪ عربیکا</span>
+        <span class="ticker-item">آسیاب دلخواه شما</span>
+        <span class="ticker-item">ارسال به سراسر کشور</span>
+        <span class="ticker-item">بسته‌بندی سوپاپ‌دار</span>
+        <span class="ticker-item">ضمانت تازگی</span>
+        <span class="ticker-item">رُست تازه پس از ثبت سفارش</span>
+        <span class="ticker-item">۱۰۰٪ عربیکا</span>
+        <span class="ticker-item">آسیاب دلخواه شما</span>
+        <span class="ticker-item">ارسال به سراسر کشور</span>
+        <span class="ticker-item">بسته‌بندی سوپاپ‌دار</span>
+        <span class="ticker-item">ضمانت تازگی</span>
+      </div>
+    </div>
 
     <!-- Features Strip -->
     <section class="features-section" id="features">

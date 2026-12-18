@@ -36,6 +36,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const waterMl = document.getElementById("waterMl");
   const brewTip = document.getElementById("brewTip");
 
+  // Scroll Progress & Header
+  const scrollProgress = document.getElementById("scrollProgress");
+  const header = document.getElementById("header");
+
   // Helpers
   const formatPrice = (num) => num.toLocaleString("fa-IR");
 
@@ -94,8 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
     emptyState.classList.add("hidden");
     productsGrid.innerHTML = filtered
       .map(
-        (item) => `
-        <article class="product-card">
+        (item, index) => `
+        <article class="product-card" style="animation-delay: ${index * 60}ms">
           <div class="product-media">
             <img src="${item.image}" alt="${item.title}" loading="lazy" />
             <span class="product-tag">${item.categoryLabel}</span>
@@ -150,6 +154,12 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("roastland_cart", JSON.stringify(cart));
   }
 
+  function bumpBadge() {
+    cartCount.classList.remove("bump");
+    void cartCount.offsetWidth;
+    cartCount.classList.add("bump");
+  }
+
   function updateCartUI() {
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
     const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -195,6 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     saveCart();
     updateCartUI();
+    bumpBadge();
     showToast(`«${product.title}» به سبد خرید اضافه شد.`);
   }
 
@@ -223,6 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     saveCart();
     updateCartUI();
+    bumpBadge();
   });
 
   function openCart() {
@@ -275,6 +287,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  function popValue(el) {
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  }
+
   function updateBrewCalculator() {
     const method = brewMethod.value;
     const cups = Number(cupCount.value);
@@ -287,10 +305,38 @@ document.addEventListener("DOMContentLoaded", () => {
     coffeeGrams.textContent = `${grams.toLocaleString("fa-IR")} گرم`;
     waterMl.textContent = `${water.toLocaleString("fa-IR")} میلی‌لیتر`;
     brewTip.textContent = spec.tip;
+    popValue(coffeeGrams);
+    popValue(waterMl);
   }
 
   brewMethod.addEventListener("change", updateBrewCalculator);
   cupCount.addEventListener("input", updateBrewCalculator);
+
+  // Scroll Progress & Header Shadow
+  function onScroll() {
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
+    if (scrollProgress) scrollProgress.style.width = pct + "%";
+    if (header) header.classList.toggle("scrolled", doc.scrollTop > 12);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Hero 3D Tilt
+  const tiltCard = document.querySelector("[data-tilt]");
+  if (tiltCard && window.matchMedia("(hover: hover)").matches) {
+    const maxTilt = 8;
+    tiltCard.addEventListener("mousemove", (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `rotateY(${x * maxTilt}deg) rotateX(${-y * maxTilt}deg) translateY(-4px)`;
+    });
+    tiltCard.addEventListener("mouseleave", () => {
+      tiltCard.style.transform = "";
+    });
+  }
 
   // Scroll Reveal Observer
   const observer = new IntersectionObserver(
@@ -311,4 +357,242 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProducts();
   updateCartUI();
   updateBrewCalculator();
+});
+
+// =========================================================
+// v3.0 Motion & UX Layer
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover)").matches;
+
+  // Ripple effect on interactive controls
+  document.addEventListener("pointerdown", (e) => {
+    if (reduce) return;
+    const target = e.target.closest(".btn, .add-to-cart-btn, .filter-btn, .icon-btn, .cart-trigger, .qty-btn");
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.2;
+    const span = document.createElement("span");
+    span.className = "ripple";
+    span.style.width = size + "px";
+    span.style.height = size + "px";
+    span.style.left = (e.clientX - rect.left - size / 2) + "px";
+    span.style.top = (e.clientY - rect.top - size / 2) + "px";
+    target.appendChild(span);
+    span.addEventListener("animationend", () => span.remove());
+  });
+
+  // Cursor spotlight on cards
+  if (canHover && !reduce) {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".product-card, .feature-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+      card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+    }, { passive: true });
+  }
+
+  // Magnetic hero buttons
+  if (canHover && !reduce) {
+    document.querySelectorAll(".btn-primary, .btn-outline").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        btn.style.transform = `translate(${x * 8}px, ${y * 6}px)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  // Hero beans parallax
+  const hero = document.getElementById("hero");
+  if (hero && canHover && !reduce) {
+    const beans = hero.querySelectorAll(".float-bean");
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      beans.forEach((b, i) => {
+        const d = (i + 1) * 7;
+        b.style.translate = `${-x * d}px ${-y * d}px`;
+      });
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      beans.forEach((b) => { b.style.translate = ""; });
+    });
+  }
+
+  // Scroll spy for nav links
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const spySections = navLinks
+    .map((l) => document.querySelector(l.getAttribute("href")))
+    .filter(Boolean);
+  if (spySections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((l) =>
+            l.classList.toggle("active", l.getAttribute("href") === "#" + entry.target.id)
+          );
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    spySections.forEach((s) => spy.observe(s));
+  }
+
+  // Back to top button
+  const toTop = document.createElement("button");
+  toTop.className = "to-top";
+  toTop.type = "button";
+  toTop.setAttribute("aria-label", "بازگشت به بالای صفحه");
+  toTop.textContent = "↑";
+  document.body.appendChild(toTop);
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+  window.addEventListener("scroll", () => {
+    toTop.classList.toggle("show", window.scrollY > 520);
+  }, { passive: true });
+
+  // Image fade-in
+  document.body.classList.add("img-ready");
+  const markLoaded = (img) => {
+    if (img.complete && img.naturalWidth > 0) {
+      img.classList.add("loaded");
+    } else {
+      img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+    }
+  };
+  const grid = document.getElementById("productsGrid");
+  if (grid) {
+    grid.querySelectorAll("img").forEach(markLoaded);
+    const mo = new MutationObserver(() => {
+      grid.querySelectorAll("img:not(.loaded)").forEach(markLoaded);
+    });
+    mo.observe(grid, { childList: true });
+  }
+  document.querySelectorAll(".hero-image-card img").forEach(markLoaded);
+
+  // Cart drawer: lock body scroll + close on Escape
+  const drawer = document.getElementById("cartDrawer");
+  if (drawer) {
+    const syncScrollLock = () => {
+      document.body.style.overflow = drawer.classList.contains("open") ? "hidden" : "";
+    };
+    new MutationObserver(syncScrollLock).observe(drawer, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("open")) {
+        const closeBtn = document.getElementById("closeCartBtn");
+        if (closeBtn) closeBtn.click();
+      }
+    });
+  }
+});
+
+// =========================================================
+// v4.0 UI/UX Polish Layer
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover)").matches;
+
+  // 1. 3D tilt on product cards
+  if (canHover && !reduce) {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".product-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
+      card.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg");
+    }, { passive: true });
+
+    document.addEventListener("pointerout", (e) => {
+      const card = e.target.closest(".product-card");
+      if (!card) return;
+      if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  }
+
+  // 2. Add-to-cart success state
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".add-to-cart-btn");
+    if (!btn) return;
+    const original = btn.dataset.label || btn.textContent.trim();
+    btn.dataset.label = original;
+    btn.classList.add("added");
+    btn.textContent = "✓ اضافه شد";
+    clearTimeout(btn._addedTimer);
+    btn._addedTimer = setTimeout(() => {
+      btn.classList.remove("added");
+      btn.textContent = original;
+    }, 1300);
+  });
+
+  // 3. Search clear button
+  const searchBox = document.querySelector(".search-box");
+  const searchInput = document.getElementById("searchInput");
+  if (searchBox && searchInput) {
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "search-clear";
+    clear.setAttribute("aria-label", "پاک کردن جستجو");
+    clear.textContent = "✕";
+    searchBox.appendChild(clear);
+
+    const syncClear = () => clear.classList.toggle("show", searchInput.value.length > 0);
+    searchInput.addEventListener("input", syncClear);
+    clear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      searchInput.focus();
+    });
+    syncClear();
+
+    // 4. Keyboard shortcut: "/" focuses search
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      e.preventDefault();
+      searchInput.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      searchInput.focus({ preventScroll: true });
+    });
+  }
+
+  // 5. Range slider filled track
+  const range = document.getElementById("cupCount");
+  if (range) {
+    const syncFill = () => {
+      const min = Number(range.min || 1);
+      const max = Number(range.max || 6);
+      const val = Number(range.value);
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 50;
+      range.style.setProperty("--fill", pct + "%");
+    };
+    range.addEventListener("input", syncFill);
+    syncFill();
+  }
+
+  // 6. Stagger reveal for feature cards
+  document.querySelectorAll(".features-grid").forEach((grid) => {
+    Array.from(grid.children).forEach((child, i) => {
+      if (child.classList.contains("reveal")) {
+        child.style.transitionDelay = i * 70 + "ms";
+      }
+    });
+  });
 });
