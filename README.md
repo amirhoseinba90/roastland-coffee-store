@@ -1,46 +1,66 @@
-# رُست‌لند | فروشگاه تخصصی قهوه
+# Roastland Coffee Store
 
-سایت فروشگاهی فارسی و راست‌چین برای دان قهوه‌ی تازه‌رُست و تجهیزات دم‌آوری، با HTML، CSS و جاوااسکریپت خالص و بدون هیچ فریم‌ورک یا مرحله‌ی بیلد.
+A modern, fully responsive single-page storefront for a specialty coffee roastery. Built with plain HTML, CSS and vanilla JavaScript, no build step and no dependencies.
 
-## پیش‌نمایش
+**Live demo:** https://amirhoseinba90.github.io/roastland-coffee-store/
 
-صفحه‌ی اصلی را با باز کردن `index.html` در مرورگر ببین (یا با یک سرور محلی مثل `python -m http.server` اجرا کن).
+## Preview
 
-## امکانات
+![Roastland Coffee Store](assets/images/hero.webp)
 
-- فروشگاه با شش محصول (قهوه‌ی اسپرسو، قهوه‌ی دمی و تجهیزات) و فیلتر دسته‌بندی
-- جستجوی زنده با میان‌بر `/`
-- سبد خرید با ذخیره‌سازی در `localStorage`
-- محاسبه‌گر نسبت آب و قهوه برای دم‌آوری
-- حالت روشن و تاریک با ذخیره‌ی انتخاب کاربر
-- انیمیشن‌ها و هاورهای تعاملی: تیلت سه‌بعدی کارت‌ها، نور دنبال‌کننده‌ی نشانگر، موج کلیک دکمه‌ها، نوار پیشرفت اسکرول، هدر جمع‌شونده و دکمه‌ی بازگشت به بالا
-- احترام به `prefers-reduced-motion` برای خاموش کردن انیمیشن‌ها
+## Features
 
-## ساختار پروژه
+- **Six-product catalogue** with roast level, origin, tasting notes and price
+- **Live search** across the catalogue, with a `/` keyboard shortcut to focus the field
+- **Shopping cart** that persists between visits via `localStorage`, with quantity controls and a running total
+- **Brew calculator** that scales coffee and water by cup count and brew ratio
+- **Light and dark theme** with the choice remembered on the next visit
+- **Scroll-driven UI**: progress bar, collapsing header, active nav link tracking, back-to-top button
+- **Motion with restraint**: 3D card tilt with a cursor-following highlight, ripple buttons, magnetic hero buttons, shimmer on the accent word, animated hero background, and a marquee feature strip. Every animation is disabled under `prefers-reduced-motion`
+- **Accessible by default**: semantic landmarks, visible focus states, ARIA labels on icon buttons, keyboard-operable controls
 
-```
-index.html               صفحه‌ی اصلی
-css/style.css            استایل‌ها، تم‌ها و انیمیشن‌ها
-js/products.js           داده‌ی محصولات
-js/app.js                منطق فروشگاه، سبد خرید، جستجو و تعامل‌ها
-assets/images/           تصاویر WebP محصولات و هیرو
-assets/images/CREDITS.md اعتبار و مجوز تصاویر
-```
+## Run locally
 
-## تصاویر
-
-همه‌ی عکس‌ها از Wikimedia Commons و با مجوزهای آزاد هستند. فهرست کامل منبع و مجوز هر تصویر در `assets/images/CREDITS.md` آمده است.
-
-## اجرا
-
-نیازی به نصب یا بیلد نیست. کافی است `index.html` را باز کنی. برای اجرای محلی:
+No tooling required. Any static server works:
 
 ```bash
 python -m http.server 8000
 ```
 
-سپس در مرورگر به `http://localhost:8000` برو.
+Then open `http://localhost:8000`.
 
-## مجوز
+Opening `index.html` directly from the filesystem also works, though a local server is recommended so that relative asset paths and `localStorage` behave exactly as in production.
 
-کد پروژه آزاد است؛ تصاویر تابع مجوزهای ذکرشده در `assets/images/CREDITS.md` هستند.
+## Project structure
+
+```
+.
+├── index.html          # Markup for the whole page
+├── css/
+│   └── style.css       # Design tokens, layout, components, animations
+├── js/
+│   ├── app.js          # Cart, search, theme, brew calculator, scroll effects
+│   └── products.js     # Product data
+├── assets/
+│   └── images/         # Product and hero photography (WebP)
+│       └── CREDITS.md  # Image sources and licences
+└── README.md
+```
+
+## Customising
+
+- **Products**: edit the array in `js/products.js`. Each entry takes an id, name, origin, roast, notes, price and image path.
+- **Colours and type**: the design tokens live at the top of `css/style.css` as CSS custom properties. Changing the accent and surface values re-themes the whole page, including the dark variant.
+- **Copy**: all text is in `index.html`, grouped by section.
+
+## Browser support
+
+Current versions of Chrome, Firefox, Safari and Edge. The layout uses CSS Grid and Flexbox with `clamp()` for fluid type; no polyfills are needed.
+
+## Images
+
+Photography in `assets/images/` is documented in `assets/images/CREDITS.md`, including source and licence for each file.
+
+## Licence
+
+Code is released under the MIT Licence. Images remain the property of their respective owners as noted in `CREDITS.md`.
