@@ -67,3 +67,9 @@ Photography in `assets/images/` is documented in `assets/images/CREDITS.md`, inc
 ## Licence
 
 Code is released under the MIT Licence. Images remain the property of their respective owners as noted in `CREDITS.md`.
+
+---
+
+## Credits
+
+Made by **AmirHossein** — [amivo.ir](https://amivo.ir)
